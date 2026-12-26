@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramzi’s Diner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&family=Pragati+Narrow:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ramzi’s Diner</h1>
+      <p>The best burgers, pizzas and Chinese rice in town.</p>
+    </div>
+    <span class="hero" aria-hidden="true">🍔</span>
+  </header>
+
+  <main>
+    <ul id="menu"></ul>
+
+    <section id="order" hidden>
+      <h2>Your order</h2>
+      <ul id="order-list"></ul>
+      <p class="total"><span>Total price:</span><span id="total"></span></p>
+      <button id="complete" class="main-btn">Complete order</button>
+    </section>
+
+    <p id="thanks" role="status" hidden></p>
+  </main>
+
+  <dialog id="pay-modal">
+    <form id="pay-form">
+      <button type="button" id="close" aria-label="Close">×</button>
+      <h2>Enter card details</h2>
+      <input name="customer" placeholder="Enter your name" aria-label="Name" autocomplete="cc-name" pattern=".*\S.*" required>
+      <input id="card" placeholder="Enter card number" aria-label="Card number" inputmode="numeric" autocomplete="cc-number" pattern="(\d ?){13,19}" title="13 to 19 digits" maxlength="23" required>
+      <input id="cvv" placeholder="Enter CVV" aria-label="CVV" type="password" inputmode="numeric" autocomplete="cc-csc" pattern="\d{3,4}" title="3 or 4 digits" maxlength="4" required>
+      <button class="main-btn">Pay</button>
+      <small>Demo only. No money is taken.</small>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
